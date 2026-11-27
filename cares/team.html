@@ -290,7 +290,7 @@ const PUBS = [
   { type:"article", year:2026, era:"iitb",
     authors:"Shahla Karimpanakkal, Haseen Siddiqui, Swarit Dwivedi, Akshat Tanksale, Ojus Mohan*",
     title:"Role of surface termination in CO₂ hydrogenation on Mo₂C: Mechanism and selectivity insights from first-principles and microkinetic modelling",
-    venue:"Journal of Catalysis", details:"117265", url:"https://doi.org/10.1016/j.jcat.2026.117265",
+    venue:"Journal of Catalysis", details:"465, 117265", url:"https://doi.org/10.1016/j.jcat.2026.117265",
     topics:["co2"], featured:true,
     found:"DFT and microkinetic modeling show how the surface termination of Mo₂C steers the mechanism and selectivity of CO₂ hydrogenation." },
   { type:"article", year:2026, era:"iitb",
@@ -509,12 +509,10 @@ const AREA_NAMES = {co2:"CO₂ to value-added chemicals",methane:"Methane pyroly
   (function(){
     var GROUPS=[['Postdoctoral Fellow','Postdoctoral fellows'],['Ph.D. Student','Ph.D.'],['M.Tech. Student','M.Tech.'],['BTP','B.Tech. projects (BTP)']];
     function acard(a){var pp=panels(a.name);return '<article class="acard'+(pp.pan?' haspub':'')+'">'+avatar(a,'aph')+'<div><h3>'+(a.url?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.name)+' ↗</a>':esc(a.name))+'</h3><div class="arole">'+esc(a.role)+' · '+esc(a.years)+'</div>'+(a.now?'<div class="anow"><span>Now</span>'+esc(a.now)+'</div>':'')+pp.btn+'</div>'+pp.pan+'</article>'}
-    var html=GROUPS.map(function(g){
-      var list=ALUMNI.filter(function(a){return a.role===g[0]}).sort(function(x,y){return parseInt(x.years)-parseInt(y.years)});
-      return list.length?'<div class="agroup"><div class="sublbl">'+g[1]+'</div><div class="agrid">'+list.map(acard).join('')+'</div></div>':'';
-    }).join('');
-    var other=ALUMNI.filter(function(a){return !GROUPS.some(function(g){return g[0]===a.role})});
-    if(other.length) html+='<div class="agroup"><div class="sublbl">Others</div><div class="agrid">'+other.map(acard).join('')+'</div></div>';
+    /* one grid, grouped by role then year (each card shows its role), so the section stays short */
+    function rank(a){var i=GROUPS.map(function(g){return g[0]}).indexOf(a.role);return i<0?GROUPS.length:i}
+    var list=ALUMNI.slice().sort(function(x,y){return rank(x)-rank(y)||parseInt(x.years)-parseInt(y.years)});
+    var html='<div class="agrid">'+list.map(acard).join('')+'</div>';
     document.getElementById('g-alumni').innerHTML=html;
   })();
   document.addEventListener('click',function(e){

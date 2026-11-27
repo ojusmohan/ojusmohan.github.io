@@ -68,6 +68,10 @@ section.block{padding:40px 0 8px}
 .rarea.hit{box-shadow:0 0 0 3px var(--orange),var(--shadow)}
 .rarea::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--teal))}
 .rarea.flip{grid-template-columns:1.05fr .95fr;grid-template-areas:"body fig" "papers papers"}
+/* only one related paper: put it under the figure, beside the text (no extra row) */
+.rarea.one{grid-template-areas:"fig body" "papers body";align-items:start}
+.rarea.one.flip{grid-template-areas:"body fig" "body papers"}
+.rarea.one .apapers ul{grid-template-columns:1fr}
 .afig{grid-area:fig;align-self:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center}
 .afig img,.afig svg{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
 .abody{grid-area:body}
@@ -211,7 +215,7 @@ const PUBS = [
   { type:"article", year:2026, era:"iitb",
     authors:"Shahla Karimpanakkal, Haseen Siddiqui, Swarit Dwivedi, Akshat Tanksale, Ojus Mohan*",
     title:"Role of surface termination in CO₂ hydrogenation on Mo₂C: Mechanism and selectivity insights from first-principles and microkinetic modelling",
-    venue:"Journal of Catalysis", details:"117265", url:"https://doi.org/10.1016/j.jcat.2026.117265",
+    venue:"Journal of Catalysis", details:"465, 117265", url:"https://doi.org/10.1016/j.jcat.2026.117265",
     topics:["co2"], featured:true,
     found:"DFT and microkinetic modeling show how the surface termination of Mo₂C steers the mechanism and selectivity of CO₂ hydrogenation." },
   { type:"article", year:2026, era:"iitb",
@@ -397,7 +401,7 @@ var SVGS={CO2:"<svg viewBox=\"0 0 420 320\" role=\"img\" aria-label=\"CO₂ and 
         var inner='<span class="pk">'+plabel(p)+' · '+p.year+'</span>'+sub(p.title)+'<span class="pv"><i>'+esc(p.venue)+'</i></span>';
         return '<li>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+inner+'</a>':'<span>'+inner+'</span>')+'</li>'}).join('')+'</ul></div>':'';
     function chips(lbl,arr,cls){return arr.length?'<div class="crow"><span class="clbl">'+lbl+'</span>'+arr.map(function(x){return '<span class="chip '+cls+'">'+sub(x)+'</span>'}).join('')+'</div>':''}
-    return '<article class="rarea '+(i%2?'flip':'')+'" id="area-'+a.id+'">'+fig+
+    return '<article class="rarea '+(i%2?'flip':'')+(shown.length===1?' one':'')+'" id="area-'+a.id+'">'+fig+
       '<div class="abody"><div class="anum">0'+(i+1)+'</div><h3>'+sub(a.title)+'</h3>'+
       '<p class="aq">'+sub(a.q)+'</p><p class="atxt">'+sub(a.text)+'</p>'+
       chips('Methods',a.methods,'m')+chips('Funding',a.funding,'f')+
